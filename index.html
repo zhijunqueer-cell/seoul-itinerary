@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>首尔四日行程 · 双语版</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#f5f3f0;
+    color:#1a1a1a;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:32px;
+  }
+  .header{
+    background:linear-gradient(135deg,#534AB7,#3C3489);
+    color:#fff;
+    padding:20px 18px 16px;
+    position:sticky;top:0;z-index:10;
+    box-shadow:0 2px 12px rgba(0,0,0,.12);
+  }
+  .header h1{font-size:22px;font-weight:600}
+  .header .sub{font-size:13px;opacity:.82;margin-top:3px}
+
+  /* Quick nav */
+  .days-nav{
+    display:flex;gap:8px;padding:12px 14px;
+    background:#fff;border-bottom:1px solid #e8e4dd;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    position:sticky;top:86px;z-index:9;
+  }
+  .days-nav a{
+    flex:0 0 auto;font-size:12px;font-weight:500;
+    padding:7px 14px;border-radius:20px;
+    text-decoration:none;white-space:nowrap;
+    display:flex;align-items:center;gap:5px;
+  }
+  .nav-d1{background:#EEEDFE;color:#3C3489}
+  .nav-d2{background:#E1F5EE;color:#085041}
+  .nav-d3{background:#FAECE7;color:#712B13}
+  .nav-d4{background:#E6F1FB;color:#0C447C}
+  .nav-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+  /* Day cards */
+  .day{background:#fff;margin:12px;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .day-hd{padding:14px 16px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #f0ece6}
+  .day-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+  .day-title{font-size:17px;font-weight:600;color:#1a1a1a}
+  .day-tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+  .day-body{padding:6px 16px 14px}
+  .day-day4 .day-body{padding:6px 16px 18px}
+
+  .tl{position:relative;padding-left:24px}
+  .tl::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1.5px;background:#ddd}
+  .ev{position:relative;margin-bottom:14px}
+  .ev::before{content:'';position:absolute;left:-22px;top:5px;width:8px;height:8px;border-radius:50%;background:#ccc}
+  .ev.k::before{width:10px;height:10px;left:-23px;top:4px}
+
+  .et{font-size:12px;color:#999;margin-bottom:2px}
+  .en{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+  .ek{font-size:12px;color:#777;font-style:italic;margin-bottom:3px}
+  .ed{font-size:13px;color:#555;margin-bottom:4px;line-height:1.65}
+  .tg{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin-top:2px;font-weight:500}
+  .ad{font-size:12px;color:#999;margin-top:2px;line-height:1.5}
+  .tr{font-size:12px;color:#999;margin-top:2px}
+
+  /* Section divider */
+  .sec{border-top:1px solid #eee;margin:12px 0 10px;padding-top:10px}
+  .sl{font-size:13px;font-weight:600;color:#555;margin-bottom:8px}
+
+  /* Cards within events */
+  .sg{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .sc{
+    background:#faf9f7;border:1px solid #eee;
+    border-radius:10px;padding:10px 13px;
+  }
+  .sn{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+  .sk{font-size:11px;color:#999;font-style:italic;margin-bottom:3px}
+  .sd{font-size:13px;color:#555;margin-bottom:4px;line-height:1.6}
+  .sa{font-size:11px;color:#999;line-height:1.5}
+
+  .badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;margin-left:5px;vertical-align:middle}
+
+  /* Note box */
+  .nb{
+    background:#faf9f7;border-left:3px solid #ccc;
+    border-radius:0 10px 10px 0;padding:9px 13px;
+    margin-top:8px;font-size:12px;color:#666;line-height:1.6;
+  }
+
+  .food-tag{margin-top:6px}
+  .color-d1{background:#EEEDFE;color:#3C3489}
+  .color-d2{background:#E1F5EE;color:#085041}
+  .color-d3{background:#FAECE7;color:#712B13}
+  .color-d4{background:#E6F1FB;color:#0C447C}
+
+  .footer{text-align:center;padding:20px;font-size:12px;color:#bbb}
+
+  /* Map links */
+  .maplinks{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+  .maplinks a{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:6px 14px;border-radius:16px;text-decoration:none;font-weight:500;-webkit-tap-highlight-color:transparent;line-height:1.4}
+  .maplinks a:active{opacity:.7;transform:scale(.96)}
+  .maplink-g{background:#e8f0fe;color:#1a73e8}
+  .maplink-n{background:#e5f8ed;color:#03c75a}
+  .maplink-a{background:#f0f0f5;color:#555}
+  /* Ensure map links in .sa (store cards) also look good */
+  .sa .maplinks{margin-top:4px}
+  .sa .maplinks a{font-size:11px;padding:4px 10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🗺️ 首尔四日行程</h1>
+  <div class="sub">6月18日 — 21日 · 中韩双语</div>
+</div>
+
+<div class="days-nav">
+  <a href="#day1" class="nav-d1"><span class="nav-dot" style="background:#534AB7"></span>第1天</a>
+  <a href="#day2" class="nav-d2"><span class="nav-dot" style="background:#0F6E56"></span>第2天</a>
+  <a href="#day3" class="nav-d3"><span class="nav-dot" style="background:#993C1D"></span>第3天</a>
+  <a href="#day4" class="nav-d4"><span class="nav-dot" style="background:#185FA5"></span>第4天</a>
+</div>
+
+<!-- ==================== DAY 1 ==================== -->
+<div class="day" id="day1">
+  <div class="day-hd" style="border-left:4px solid #534AB7">
+    <span class="day-dot" style="background:#534AB7"></span>
+    <span class="day-title">6月18日（周四）</span>
+    <span class="day-tag" style="background:#EEEDFE;color:#3C3489">落地·鹭梁津水产市场·汉江之夜</span>
+  </div>
+  <div class="day-body">
+    <div class="tl">
+
+      <div class="ev">
+        <p class="et">13:50</p>
+        <p class="en">✈️ 抵达仁川机场</p>
+        <p class="ek">인천국제공항 도착</p>
+        <p class="ed">飞机落地，过关取行李。</p>
+      </div>
+
+      <div class="ev">
+        <p class="et">14:30 — 15:30</p>
+        <p class="en">🚇 机场快线 → 首尔站 → 新吉站 · 放行李</p>
+        <p class="ek">공항철도 → 서울역 → 신길역 · 짐 보관</p>
+        <p class="ed">坐机场快线直达首尔站，换地铁1号线到新吉站，放下行李。</p>
+        <p class="ad">📍 民宿：5 Singil-ro 15-gil, Seoul · 신길로15길 5<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%E6%B0%91%E5%AE%BF%EF%BC%9A5%20Singil-ro%2015-gil%2C%20Seoul">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%E6%B0%91%E5%AE%BF%EF%BC%9A5%20Singil-ro%2015-gil%2C%20Seoul">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%E6%B0%91%E5%AE%BF%EF%BC%9A5%20Singil-ro%2015-gil%2C%20Seoul">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">16:00 — 18:00</p>
+        <p class="en">🐟 鹭梁津水产市场 — 吃生鱼片</p>
+        <p class="ek">노량진수산시장 · Noryangjin Fish Market</p>
+        <p class="ed">首尔最大的海鲜批发市场。在1楼选购活鱼，2楼加工店现场切片端上来。比目鱼或真鲷拼盘加烧酒，是首尔最接地气的晚餐体验。</p>
+        <p class="tr">🚇 地铁1号线 신길역 → 노량진역，步行5分钟</p>
+        <p class="ad">📍 서울 동작구 노량진동 13-8<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EB%85%B8%EB%9F%89%EC%A7%84%EB%8F%99%2013-8">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EB%85%B8%EB%9F%89%EC%A7%84%EB%8F%99%2013-8">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EC%9E%91%EA%B5%AC%20%EB%85%B8%EB%9F%89%EC%A7%84%EB%8F%99%2013-8">📍 Naver地图</a></span></p>
+        <span class="tg color-d1">今日正餐</span>
+      </div>
+
+      <div class="ev k">
+        <p class="et">18:30 — 20:30</p>
+        <p class="en">🌊 盘浦汉江公园 — 汉江边宵夜</p>
+        <p class="ek">반포한강공원 · Banpo Hangang Park</p>
+        <p class="ed">汉江旁最大的市民公园。坐在草坪上吹江风，便利店买桶装拉面和烧酒，是首尔人下班后最标准的放松仪式。</p>
+        <p class="tr">从鹭梁津打车约15分钟</p>
+        <p class="ad">📍 서울 서초구 반포동 반포한강공원<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8F%99%20%EB%B0%98%ED%8F%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8F%99%20%EB%B0%98%ED%8F%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8F%99%20%EB%B0%98%ED%8F%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90">📍 Naver地图</a></span></p>
+        <span class="tg" style="background:#E1F5EE;color:#085041">今日宵夜</span>
+      </div>
+
+      <div class="ev">
+        <p class="et">21:00</p>
+        <p class="en">回民宿休息</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DAY 2 ==================== -->
+<div class="day" id="day2">
+  <div class="day-hd" style="border-left:4px solid #0F6E56">
+    <span class="day-dot" style="background:#0F6E56"></span>
+    <span class="day-title">6月19日（周五）</span>
+    <span class="day-tag" style="background:#E1F5EE;color:#085041">首尔路7017 · 더현대 · 弘大演出</span>
+  </div>
+  <div class="day-body">
+    <div class="tl">
+
+      <div class="ev k">
+        <p class="et">10:00 — 12:00</p>
+        <p class="en">🌉 首尔路7017 — 高架桥公园</p>
+        <p class="ek">서울로7017 · Seoullo 7017</p>
+        <p class="ed">首尔城市更新代表项目：1970年代老高架公路改造成空中步行道，种满植物花盆，边走边看首尔老城区全景、南大门市场、南山塔。"7017"=1970年建成、2017年改造。约1.5公里，慢走两小时。</p>
+        <p class="tr">🚇 新吉站→首尔站地铁1号线约15分钟 · 2号出口直上即达</p>
+        <p class="ad">📍 서울 중구 퇴계로 · Naver搜索：서울로7017<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%EB%A1%9C7017">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%EB%A1%9C7017">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%EB%A1%9C7017">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">12:00 — 15:30</p>
+        <p class="en">🏬 더현대 서울 — 购物+吃饭+逛品牌</p>
+        <p class="ek">더현대 서울 · The Hyundai Seoul</p>
+        <p class="ed">2021年开业的"未来感百货"，室内植物森林和艺术装置闻名。营业时间：平日10:30—20:00，周五—日10:30—20:30，餐厅区至22:00。</p>
+        <p class="tr">🚇 首尔站→여의도역 地铁5号线约20分钟 · 3号出口地下直通</p>
+        <p class="ad">📍 서울 영등포구 여의대로 108<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8C%80%EB%A1%9C%20108">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8C%80%EB%A1%9C%20108">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8C%80%EB%A1%9C%20108">📍 Naver地图</a></span></p>
+
+        <div class="sec">
+          <p class="sl">🍽️ B1「Tasty Seoul」— 餐厅层</p>
+          <div class="sg">
+            <div class="sc">
+              <p class="sn">Eggslut <span class="badge" style="background:#E1F5EE;color:#085041">推荐</span></p>
+              <p class="sk">에그슬럿</p>
+              <p class="sd">LA网红蛋黄三明治品牌。招牌"Slut"半熟蛋黄配土豆泥焗进面包，浓郁绵密。常排队，建议12点就到。</p>
+              <p class="sa">📍 B1层 · 约15000₩/人</p>
+            </div>
+            <div class="sc">
+              <p class="sn">Sooty</p>
+              <p class="sk">수티</p>
+              <p class="sd">英式烤牛肉盖饭，肉量足汤汁浓，分量大，适合吃撑一顿。</p>
+              <p class="sa">📍 B1层 · 约16000₩</p>
+            </div>
+            <div class="sc">
+              <p class="sn">파밥수남（강호연식당）</p>
+              <p class="sk">파밥수남 · 大葱饭一人锅</p>
+              <p class="sd">"一人食涮涮锅"，大量葱花配猪肉片，汤底清爽，独自旅行也能舒服地点。</p>
+              <p class="sa">📍 B1层 · 约15000₩</p>
+            </div>
+            <div class="sc">
+              <p class="sn">B1 美食广场</p>
+              <p class="sk">B1 푸드코트</p>
+              <p class="sd">全州石锅拌饭、辣炒年糕、台湾割包等街头档口，9000—15000₩，最经济的选择。</p>
+              <p class="sa">📍 B1层 · 9000—15000₩</p>
+            </div>
+            <div class="sc">
+              <p class="sn">Gentle Monster Cafe</p>
+              <p class="sk">젠틀몬스터 카페</p>
+              <p class="sd">韩国顶级墨镜品牌概念咖啡馆，空间设计极具未来感，光是环境就值得来坐。</p>
+              <p class="sa">📍 1F层</p>
+            </div>
+            <div class="sc">
+              <p class="sn">Tamburins Cafe</p>
+              <p class="sk">탬버린즈 카페</p>
+              <p class="sd">香氛护肤品牌咖啡馆，喝咖啡同时闻香气看精致陈列，设计感强适合拍照。</p>
+              <p class="sa">📍 1F层</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <p class="sl">🛍️ 楼层逛法（推荐：B2 → 1F → 4—5F）</p>
+          <div class="sg">
+            <div class="sc">
+              <p class="sn">B2「Creative Ground」— 运动/潮流大牌</p>
+              <p class="sk">크리에이티브 그라운드</p>
+              <p class="sd">Nike Rise（首尔最大旗舰，限定款）· Adidas Stadium · Vans · Salomon · The North Face White Label（韩限设计线）</p>
+              <p class="sa">📍 B2층</p>
+            </div>
+            <div class="sc">
+              <p class="sn">B2 — 韩国独立设计师品牌区</p>
+              <p class="sk">한국 디자이너 브랜드 존</p>
+              <p class="sd">Matin Kim（韩女最爱本土设计师）· Niceweather（复古运动）· OIC（街头潮流编辑店）· 快闪区每月更换品牌</p>
+              <p class="sa">📍 B2층</p>
+            </div>
+            <div class="sc">
+              <p class="sn">1F「Space Seoul」— 奢品+中庭瀑布</p>
+              <p class="sk">스페이스 서울</p>
+              <p class="sd">Gucci · Loewe · Dior · Bottega Veneta。中庭巨型室内瀑布花园，整个百货最有视觉冲击力的区域，必须看。</p>
+              <p class="sa">📍 1F층</p>
+            </div>
+            <div class="sc">
+              <p class="sn">2—4F — 欧洲设计师品牌</p>
+              <p class="sk">컨템포러리 패션 존</p>
+              <p class="sd">Acne Studios · AMI Paris · Maison Kitsuné等。4F多家独立咖啡馆可俯瞰汝矣岛全景。</p>
+              <p class="sa">📍 2—4F층</p>
+            </div>
+            <div class="sc">
+              <p class="sn">5F「ALT.1」— 当代艺术展览</p>
+              <p class="sk">ALT.1 전시공간</p>
+              <p class="sd">免费当代艺术装置展，随时换展，不需门票。旁边"소리숲（Sounds Forest）"——室内植物森林+声音艺术装置。</p>
+              <p class="sa">📍 5F층 · 免费入场</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <p class="et">15:30</p>
+        <p class="en">出发前往弘大</p>
+        <p class="ek">여의도역 → 홍대입구역</p>
+        <p class="tr">🚇 汝矣岛站→弘大入口站 地铁5号线约20分钟</p>
+      </div>
+
+      <div class="ev">
+        <p class="et">15:30 — 16:30</p>
+        <p class="en">Ader Error 弘大旗舰店 — 先锋设计师服装</p>
+        <p class="ek">아더에러 홍대 플래그십 스토어</p>
+        <p class="ed">韩国最有影响力的先锋设计师品牌，擅长解构和错位设计，店铺本身像艺术馆。</p>
+        <p class="ad">📍 서울 마포구 와우산로 19-1<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2019-1">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2019-1">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2019-1">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev">
+        <p class="et">16:30 — 17:15</p>
+        <p class="en">Object 弘大店 — 独立插画师选物店</p>
+        <p class="ek">오브젝트 홍대점</p>
+        <p class="ed">韩国独立插画师、设计师集合空间，卖明信片、海报、小物件，很适合买手信。</p>
+        <p class="ad">📍 서울 마포구 와우산로 25<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2025">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2025">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2025">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev">
+        <p class="et">17:15 — 18:30</p>
+        <p class="en">Unexpected + 弘大涂鸦街</p>
+        <p class="ek">언익스펙티드 · 홍대 그래피티 골목</p>
+        <p class="ed">Unexpected：酷儿主题独立艺术空间，摄影展、行为艺术、独立电影放映。出来后在附近小巷看涂鸦墙，弘大是首尔涂鸦最密集的区域。</p>
+        <p class="ad">📍 서울 마포구 동교로 129<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C%20129">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C%20129">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C%20129">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">19:00 — 21:00</p>
+        <p class="en">🎵 Veloso Hongdae — 郑宜农演出</p>
+        <p class="ek">벨로주 홍대 · Veloso Hongdae Live House</p>
+        <p class="ed">弘大历史最悠久的独立音乐演出场地之一（2008年创办），主打独立音乐和实验性演出。在西桥洞骨巷地下，从合井站3号出口步行5分钟。</p>
+        <p class="ad">📍 서울 마포구 서교동 372-6 지하 · 합정역 3번 출구 도보 5분<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EA%B5%90%EB%8F%99%20372-6%20%EC%A7%80%ED%95%98">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EA%B5%90%EB%8F%99%20372-6%20%EC%A7%80%ED%95%98">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EA%B5%90%EB%8F%99%20372-6%20%EC%A7%80%ED%95%98">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">21:00 — 22:30</p>
+        <p class="en">🍽️ 演出后晚餐（步行5—10分钟内）</p>
+        <span class="tg food-tag" style="display:inline-block;background:#E1F5EE;color:#085041">今日正餐</span>
+        <div class="sg" style="margin-top:8px">
+          <div class="sc">
+            <p class="sn">어서와 칼국수 보쌈 <span class="badge" style="background:#E1F5EE;color:#085041">⭐推荐</span></p>
+            <p class="sk">欢迎来刀切面白切肉 · 步行约5分</p>
+            <p class="sd">专门做白切猪肉和刀切面的老式韩食店。大锅炖猪肉软嫩配包菜大酱，加浓汤面，演出后最解馋。</p>
+            <p class="sa">📍 서울 마포구 어울마당로 37<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%B4%EC%9A%B8%EB%A7%88%EB%8B%B9%EB%A1%9C%2037">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%B4%EC%9A%B8%EB%A7%88%EB%8B%B9%EB%A1%9C%2037">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%B4%EC%9A%B8%EB%A7%88%EB%8B%B9%EB%A1%9C%2037">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">합정옥 <span class="badge" style="background:#E1F5EE;color:#085041">米其林必比登</span></p>
+            <p class="sk">合井玉 · 白切肉+骨汤 · 步行约8分</p>
+            <p class="sd">米其林必比登认证。白切猪肉配清爽牛骨汤，每天限量100份。简单朴素，汤头深厚。</p>
+            <p class="sa">📍 서울 마포구 양화로1길 21 2층 · 합정역 步行3分<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C1%EA%B8%B8%2021%202%EC%B8%B5">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C1%EA%B8%B8%2021%202%EC%B8%B5">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C1%EA%B8%B8%2021%202%EC%B8%B5">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">원당 감자탕 홍대점</p>
+            <p class="sk">元堂土豆脊骨汤 · 步行约10分</p>
+            <p class="sd">传统猪脊骨土豆汤，辣爽浓郁，骨上肉炖得软烂，土豆吸满汤汁，配烧酒深夜治愈首选。</p>
+            <p class="sa">📍 Naver搜索：원당 감자탕 홍대<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%9B%90%EB%8B%B9%20%EA%B0%90%EC%9E%90%ED%83%95%20%ED%99%8D%EB%8C%80">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%9B%90%EB%8B%B9%20%EA%B0%90%EC%9E%90%ED%83%95%20%ED%99%8D%EB%8C%80">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%9B%90%EB%8B%B9%20%EA%B0%90%EC%9E%90%ED%83%95%20%ED%99%8D%EB%8C%80">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">연남동 포차 골목</p>
+            <p class="sk">延南洞露天酒馆街 · 步行约10分</p>
+            <p class="sd">京义线森林路旁多家露天酒馆，夏夜户外吹风喝酒。葱饼、鱼糕配生马格利，气氛极好。</p>
+            <p class="sa">📍 서울 마포구 연남동 경의선숲길 주변<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%97%B0%EB%82%A8%EB%8F%99%20%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%EC%A3%BC%EB%B3%80">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%97%B0%EB%82%A8%EB%8F%99%20%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%EC%A3%BC%EB%B3%80">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%97%B0%EB%82%A8%EB%8F%99%20%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%EC%A3%BC%EB%B3%80">📍 Naver地图</a></span></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DAY 3 ==================== -->
+<div class="day" id="day3">
+  <div class="day-hd" style="border-left:4px solid #993C1D">
+    <span class="day-dot" style="background:#993C1D"></span>
+    <span class="day-title">6月20日（周六）</span>
+    <span class="day-tag" style="background:#FAECE7;color:#712B13">乙支路·烤肉·咖啡·理发·韩定食·夜生活</span>
+  </div>
+  <div class="day-body">
+    <div class="tl">
+
+      <div class="ev k">
+        <p class="et">08:30 — 10:30</p>
+        <p class="en">🏙️ 乙支路三街 — 文艺/中古/黑胶漫游</p>
+        <p class="ek">을지로3가 힙지로 · Euljiro "Hipjiro"</p>
+        <p class="ed">"힙지로"=힙(Hip)+을지로，"酷的乙支路"。原是首尔最密集的铁工所和印刷厂聚集地，近十年艺术家在铁工所间开店，工业+文艺混搭。周六早上铁工所关门，卷帘门壁画全展开、人少，最佳逛街时间。</p>
+        <p class="tr">🚇 新吉站→乙支路3街站 地铁2号线约20分钟 · 8号出口出发</p>
+
+        <div class="sg">
+          <div class="sc">
+            <p class="sn">世运商场 Sewoon Arcade</p>
+            <p class="sk">세운상가</p>
+            <p class="sd">1968年建成的首尔最早大型商业建筑。1—2层电子零件老店，3层艺术家工作室和文艺空间。</p>
+            <p class="sa">📍 서울 종로구 청계천로 159<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%20159">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%20159">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%20159">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">BWT Vintage <span class="badge" style="background:#FAECE7;color:#712B13">中古精品</span></p>
+            <p class="sk">bwt 빈티지</p>
+            <p class="sd">欧洲线高端中古店。专注Margiela、Prada、Miu Miu、Acne旧款，选货眼光精准，每天只上架约4件。3楼，进门找指示牌。</p>
+            <p class="sa">📍 서울 중구 마른내로 51-4 3층<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2051-4%203%EC%B8%B5">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2051-4%203%EC%B8%B5">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2051-4%203%EC%B8%B5">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">Opal 欧珀 <span class="badge" style="background:#FAECE7;color:#712B13">中古+黑胶</span></p>
+            <p class="sk">오팔</p>
+            <p class="sd">古着、黑胶唱片和生活方式选物复合店。每件东西背后都有故事，像进了某人的私人收藏室。</p>
+            <p class="sa">📍 Naver搜索：오팔 을지로<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%98%A4%ED%8C%94%20%EC%9D%84%EC%A7%80%EB%A1%9C">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%98%A4%ED%8C%94%20%EC%9D%84%EC%A7%80%EB%A1%9C">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%98%A4%ED%8C%94%20%EC%9D%84%EC%A7%80%EB%A1%9C">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">卷帘门壁画小巷 <span class="badge" style="background:#FAECE7;color:#712B13">必看</span></p>
+            <p class="sk">셔터 아트 프로젝트</p>
+            <p class="sd">2017年开始的公共艺术项目，铁工所卷帘门上由艺术家绘制壁画。只有店关门时才能看到完整作品，周六早上最佳。</p>
+            <p class="sa">📍 을지로3가역 8번 출구 골목 진입</p>
+          </div>
+          <div class="sc">
+            <p class="sn">Jan Cafe 杯子咖啡馆</p>
+            <p class="sk">잔</p>
+            <p class="sd">满墙复古杯具和骨董小物件，招牌越南炼乳咖啡，空间像个精心布置的家。晚上变Wine Bar。</p>
+            <p class="sa">📍 서울 중구 수표로 52 3층 · 11번 출구 步行1分<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%88%98%ED%91%9C%EB%A1%9C%2052%203%EC%B8%B5">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%88%98%ED%91%9C%EB%A1%9C%2052%203%EC%B8%B5">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%88%98%ED%91%9C%EB%A1%9C%2052%203%EC%B8%B5">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">乙支茶房</p>
+            <p class="sk">을지다방</p>
+            <p class="sd">1960—70年代老式茶馆形态。卖双花茶和人参茶，随区域再开发即将消失，趁还在去体验。</p>
+            <p class="sa">📍 Naver搜索：을지다방<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%9D%84%EC%A7%80%EB%8B%A4%EB%B0%A9">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%9D%84%EC%A7%80%EB%8B%A4%EB%B0%A9">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%9D%84%EC%A7%80%EB%8B%A4%EB%B0%A9">📍 Naver地图</a></span></p>
+          </div>
+        </div>
+        <div class="nb">💡 乙支路正在推进城市再开发，部分老建筑和小店随时可能消失，趁早体验。</div>
+      </div>
+
+      <div class="ev k">
+        <p class="et">12:00 — 13:30</p>
+        <p class="en">🥩 숙성도 을지로점 — 熟成黑猪五花肉</p>
+        <p class="ek">숙성도 을지로점</p>
+        <p class="ed">干式熟成工艺处理的黑猪五花肉，肉香更浓、油脂更甜。包生菜和紫苏叶吃，配一杯烧酒，首尔最正宗的烤肉体验之一。已约12:00。</p>
+        <p class="ad">📍 서울 중구 을지로3가 · Naver搜索：숙성도 을지로점<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%88%99%EC%84%B1%EB%8F%84%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%88%99%EC%84%B1%EB%8F%84%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%88%99%EC%84%B1%EB%8F%84%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90">📍 Naver地图</a></span></p>
+        <span class="tg color-d3">今日午餐</span>
+      </div>
+
+      <div class="ev">
+        <p class="et">14:00 — 14:30</p>
+        <p class="en">Aesop 汉南洞旗舰店 — 打卡最美旗舰店</p>
+        <p class="ek">이솝 한남동 플래그십</p>
+        <p class="ed">澳大利亚护肤品牌，汉南洞旗舰店以韩式传统融合现代设计。进门免费试用，不买也值得来看空间。</p>
+        <p class="tr">🚇 乙支路3街站→汉江镇站 地铁6号线约15分钟 + 步行10分</p>
+        <p class="ad">📍 서울 용산구 한남동 739-4<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8F%99%20739-4">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8F%99%20739-4">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8F%99%20739-4">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">15:00 — 16:30</p>
+        <p class="en">☕ Lotus Lab — 精品手冲咖啡</p>
+        <p class="ek">로터스랩 · Lotus Lab</p>
+        <p class="ed">首尔知名精品咖啡品牌，专注单品手冲，从选豆到萃取极为讲究，空间简洁专业。适合安静坐下来喝一杯。</p>
+        <p class="tr">从汉南洞打车约15分钟</p>
+        <p class="ad">📍 서울 중구 명동2가 1-1 · Naver搜索：로터스랩 명동<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EB%A1%9C%ED%84%B0%EC%8A%A4%EB%9E%A9%20%EB%AA%85%EB%8F%99">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EB%A1%9C%ED%84%B0%EC%8A%A4%EB%9E%A9%20%EB%AA%85%EB%8F%99">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EB%A1%9C%ED%84%B0%EC%8A%A4%EB%9E%A9%20%EB%AA%85%EB%8F%99">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">17:00 — 18:00</p>
+        <p class="en">✂️ 梨泰院理发店（已约17:00）</p>
+        <p class="ek">이태원 헤어살롱</p>
+        <p class="ed">梨泰院是首尔外国人聚集区，美容美发竞争激烈，理发师普遍英文沟通无障碍，价格比江南实惠。</p>
+        <p class="tr">从Lotus Lab打车约15分钟</p>
+        <p class="ad">📍 서울 용산구 이태원동 455-47<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%8F%99%20455-47">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%8F%99%20455-47">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%8F%99%20455-47">📍 Naver地图</a></span></p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">18:30 — 20:00</p>
+        <p class="en">🍽️ 韩式定食晚餐（步行10分钟内）</p>
+        <span class="tg food-tag" style="display:inline-block;background:#FAECE7;color:#712B13">今日正餐</span>
+        <div class="sg" style="margin-top:8px">
+          <div class="sc">
+            <p class="sn">나리의집 <span class="badge" style="background:#FAECE7;color:#712B13">⭐推荐</span></p>
+            <p class="sk">娜丽之家</p>
+            <p class="sd">韩南洞人气韩式酒馆。招牌冷冻五花肉配十几种小菜，像一桌小型定食，量大实惠有腔调。</p>
+            <p class="sa">📍 서울 용산구 이태원로 245 · 14:00—24:00<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C%20245">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C%20245">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%ED%83%9C%EC%9B%90%EB%A1%9C%20245">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">부엌 厨房</p>
+            <p class="sk">부엌</p>
+            <p class="sd">创意韩式酒馆。招牌"九折坂김밥"把九种配料摆成艺术品造型。另有海鲜葱饼、辣拌田螺配马格利。</p>
+            <p class="sa">📍 Naver搜索：부엌 이태원<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EB%B6%80%EC%97%8C%20%EC%9D%B4%ED%83%9C%EC%9B%90">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EB%B6%80%EC%97%8C%20%EC%9D%B4%ED%83%9C%EC%9B%90">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%97%8C%20%EC%9D%B4%ED%83%9C%EC%9B%90">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">梨泰院韩定食小巷</p>
+            <p class="sk">이태원 한정식 골목</p>
+            <p class="sd">梨泰院站周边多家传统韩定食店，白切肉套餐+海鲜葱饼配马格利米酒，随走随选不需预约。</p>
+            <p class="sa">📍 이태원역 출구 주변 골목</p>
+          </div>
+          <div class="sc">
+            <p class="sn">新兴市场露天酒馆</p>
+            <p class="sk">신흥시장 포차</p>
+            <p class="sd">解放村入口老市场改造露天酒馆街，夏夜户外座位，葱饼+鱼糕+炸鸡配生啤，周六最热闹。</p>
+            <p class="sa">📍 서울 용산구 신흥로 22-1 주변<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1%20%EC%A3%BC%EB%B3%80">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1%20%EC%A3%BC%EB%B3%80">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1%20%EC%A3%BC%EB%B3%80">📍 Naver地图</a></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev k">
+        <p class="et">20:00 — 21:30</p>
+        <p class="en">🌃 解放村夜生活漫步</p>
+        <p class="ek">해방촌 야경 & 나이트라이프 · Haebangchon Night</p>
+        <p class="ed">해방촌（解放村）是梨泰院旁依山而建的小村落，聚集了艺术家和独立餐厅，是首尔最有个性的夜生活区域之一。</p>
+        <div class="sg">
+          <div class="sc">
+            <p class="sn">解放村屋顶酒吧</p>
+            <p class="sk">해방촌 옥상 루프탑 바</p>
+            <p class="sd">爬上坡道，多家屋顶酒吧可看首尔市区+南山塔夜景。周六夜晚人气最旺，随便走进一家有灯光的屋顶就对了。</p>
+            <p class="sa">녹사평역 2번 출구 向山上走</p>
+          </div>
+          <div class="sc">
+            <p class="sn">新兴市场夜市</p>
+            <p class="sk">신흥시장 야시장</p>
+            <p class="sd">老菜市场改造的小型文创夜市，手工品小摊、独立音乐表演和各式小吃，周末特别热闹。</p>
+            <p class="sa">📍 서울 용산구 신흥로 22-1<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2022-1">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">Chillhops Brewing</p>
+            <p class="sk">칠홉스 브루잉</p>
+            <p class="sd">首尔本地精酿Tap Room。最有趣的是"隐藏的门"——拉一下墙上刷子才会打开秘密入口，体验感极强。</p>
+            <p class="sa">📍 서울 용산구 녹사평대로40다길 2 B1<span class="maplinks"><a class="maplink-g" href="comgooglemaps://?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%85%B9%EC%82%AC%ED%8F%89%EB%8C%80%EB%A1%9C40%EB%8B%A4%EA%B8%B8%202%20B1">🗺️ Google Maps</a><a class="maplink-a" href="https://maps.apple.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%85%B9%EC%82%AC%ED%8F%89%EB%8C%80%EB%A1%9C40%EB%8B%A4%EA%B8%B8%202%20B1">🍎 Apple Maps</a><a class="maplink-n" href="https://m.map.naver.com/search2/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%85%B9%EC%82%AC%ED%8F%89%EB%8C%80%EB%A1%9C40%EB%8B%A4%EA%B8%B8%202%20B1">📍 Naver地图</a></span></p>
+          </div>
+          <div class="sc">
+            <p class="sn">梨泰院世界饮食小巷</p>
+            <p class="sk">이태원 세계음식 골목</p>
+            <p class="sd">墨西哥、中东、越南、印度等各国料理，首尔多元文化密度最高的街区，深夜也热闹。</p>
+            <p class="sa">📍 이태원역 메인거리 주변</p>
+          </div>
+        </div>
+        <div class="nb">🛒 <strong>Homeplus 梨泰院店</strong> — 大型连锁超市，绿莎坪站附近。在此买韩牛、泡菜、烧酒，比去汝矣岛近很多。<br>📍 Naver搜索：홈플러스 이태원점</div>
+      </div>
+
+      <div class="ev k">
+        <p class="et">22:00 — 23:00</p>
+        <p class="en">🔥 民宿自制韩牛宵夜</p>
+        <p class="ek">집에서 한우 구워먹기</p>
+        <p class="ed">超市买的韩牛（한우，韩国本土品牌牛肉），回民宿自己用平底锅煎到五分熟，配泡菜和烧酒。这趟旅行的私人高光时刻。</p>
+        <p class="tr">🚇 梨泰院站打车回新吉站约20分钟</p>
+        <span class="tg" style="background:#E1F5EE;color:#085041">今日宵夜</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DAY 4 ==================== -->
+<div class="day day-day4" id="day4">
+  <div class="day-hd" style="border-left:4px solid #185FA5">
+    <span class="day-dot" style="background:#185FA5"></span>
+    <span class="day-title">6月21日（周日）</span>
+    <span class="day-tag" style="background:#E6F1FB;color:#0C447C">从容离开</span>
+  </div>
+  <div class="day-body">
+    <div class="tl">
+
+      <div class="ev">
+        <p class="et">07:00</p>
+        <p class="en">起床，收拾行李</p>
+        <p class="ed">最后一天上午完全留白，没有任何行程安排，从容打包出发。</p>
+      </div>
+
+      <div class="ev">
+        <p class="et">07:45</p>
+        <p class="en">新吉站 → 首尔站 → 金浦机场</p>
+        <p class="ek">신길역 → 서울역 → 김포공항역</p>
+        <p class="tr">🚇 地铁1号线到首尔站，换机场线到金浦机场站，全程约35分钟</p>
+      </div>
+
+      <div class="ev k">
+        <p class="et">09:05</p>
+        <p class="en">✈️ 航班起飞</p>
+        <p class="ek">출발 · Departure</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">🗺️ 즐거운 여행 되세요 · 旅途愉快</div>
+
+
+
+</body>
+</html>
